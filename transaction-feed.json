@@ -2,7 +2,7 @@
   "type": "sfl-transaction-feed",
   "schemaVersion": 1,
   "currency": "FLOWER",
-  "updatedAt": "2026-11-26T22:07:00+07:00",
+  "updatedAt": "2026-11-29T08:29:00+07:00",
   "transactions": [
     {
       "id": "sfl-claim-onion-146-2026-11-20",
@@ -77,6 +77,17 @@
       "soldAt": "2026-11-26",
       "source": "user-provided-claim-screenshot",
       "note": "100 Orange terjual dan hasil 1.2277 FLOWER diklaim pengguna."
+    },
+    {
+      "id": "sfl-claim-radish-250-2026-11-29",
+      "item": "Radish",
+      "quantity": 250,
+      "amount": 1.995,
+      "currency": "FLOWER",
+      "status": "claimed",
+      "claimedAt": "2026-11-29",
+      "source": "user-provided-claim-screenshot",
+      "note": "250 Radish berhasil di-claim; total hasil 1.995 FLOWER."
     }
   ],
   "walletBalance": 8.6299,
