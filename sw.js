@@ -1,5 +1,5 @@
-const CACHE="ugm-pw-v70";
-const FILES=["./","./index.html","./app.js?v=68","./pw-market.js?v=3","./manifest.webmanifest"];
+const CACHE="ugm-pw-v71";
+const FILES=["./","./index.html","./app.js?v=68","./pw-market.js?v=3","./terminal-preview.html","./manifest.webmanifest"];
 
 self.addEventListener("install",event=>{
   event.waitUntil((async()=>{
