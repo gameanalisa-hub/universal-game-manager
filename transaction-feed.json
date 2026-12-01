@@ -2,7 +2,7 @@
   "type": "sfl-transaction-feed",
   "schemaVersion": 1,
   "currency": "FLOWER",
-  "updatedAt": "2026-12-01",
+  "updatedAt": "2026-12-01T21:50:00+07:00",
   "transactions": [
     {
       "id": "sfl-claim-onion-146-2026-11-20",
@@ -118,12 +118,12 @@
       "amount": 2.098,
       "currency": "FLOWER",
       "status": "sold",
-      "soldAt": "2026-12-01",
+      "soldAt": "2026-12-01T21:50:00+07:00",
       "source": "user-provided-text",
-      "note": "8 Lunara terjual; hasil 2.098 FLOWER sesuai konfirmasi pengguna."
+      "note": "8 Lunara terjual; hasil 2.098 FLOWER. Dicatat setelah saldo dasar 13.6793 FLOWER."
     }
   ],
   "walletBalance": 13.6793,
-  "balanceSource": "user-confirmed-current-in-game-balance",
-  "balanceUpdatedAt": "2026-12-01"
+  "balanceSource": "user-confirmed-balance-before-Lunara-sale",
+  "balanceUpdatedAt": "2026-12-01T21:45:00+07:00"
 }
