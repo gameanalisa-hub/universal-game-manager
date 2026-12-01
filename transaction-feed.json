@@ -2,7 +2,7 @@
   "type": "sfl-transaction-feed",
   "schemaVersion": 1,
   "currency": "FLOWER",
-  "updatedAt": "2026-12-01T17:36:00+07:00",
+  "updatedAt": "2026-12-01",
   "transactions": [
     {
       "id": "sfl-claim-onion-146-2026-11-20",
@@ -110,9 +110,20 @@
       "soldAt": "2026-12-01",
       "source": "user-provided-text",
       "note": "100 Yam terjual; hasil 0.2191 FLOWER sesuai konfirmasi pengguna."
+    },
+    {
+      "id": "sfl-sale-lunara-8-2026-12-01",
+      "item": "Lunara",
+      "quantity": 8,
+      "amount": 2.098,
+      "currency": "FLOWER",
+      "status": "sold",
+      "soldAt": "2026-12-01",
+      "source": "user-provided-text",
+      "note": "8 Lunara terjual; hasil 2.098 FLOWER sesuai konfirmasi pengguna."
     }
   ],
-  "walletBalance": 8.6299,
-  "balanceSource": "user-confirmed-in-game-balance-plus-user-confirmed-Lemon-credit",
-  "balanceUpdatedAt": "2026-11-24"
+  "walletBalance": 13.6793,
+  "balanceSource": "user-confirmed-current-in-game-balance",
+  "balanceUpdatedAt": "2026-12-01"
 }
