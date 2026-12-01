@@ -29,12 +29,46 @@ button,input,select{font:inherit}button{cursor:pointer}.shell{max-width:1160px;m
 @media(max-width:760px){.shell{padding:16px 13px 28px}.hero{grid-template-columns:1fr;gap:14px;padding:21px}.hero-number{text-align:left}.hero-number strong{font-size:36px}.hero .progress{margin-top:15px}.grid{grid-template-columns:1fr}.controls{grid-template-columns:1fr 1fr}.controls input{grid-column:1/-1}.stats{gap:7px}.stat{padding:12px}.panel{padding:15px}.top{align-items:flex-start}.status{font-size:9px;padding:7px 9px}}
 @media(max-width:420px){.brand h1{font-size:14px}.logo{width:38px;height:38px}.stats{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:1/-1}.movers{gap:7px}.moverbox{padding:9px}.mover{font-size:10px}.controls{grid-template-columns:1fr}.controls input{grid-column:auto}.sim{grid-template-columns:1fr}.result{grid-column:auto}.hero{padding:18px}.hero-number strong{font-size:32px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+/* Compact FLOWER target + last confirmed in-game wallet */
+.flower-goal{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(210px,.75fr);gap:18px;padding:18px 20px;margin:0 0 14px;border:1px solid #315443;border-radius:17px;background:linear-gradient(125deg,#14251d 0%,#10171a 58%,#171d24 100%);box-shadow:var(--shadow)}
+.flower-goal .eyebrow{color:#a9dfbb}.flower-goal h3{margin:3px 0 8px;font-size:13px;color:#dce9df}
+.flower-progress-number{font-size:clamp(26px,5vw,36px);font-weight:800;letter-spacing:-.05em;line-height:1.15}
+.flower-progress-number span{font-size:13px;color:#b5c5ba;letter-spacing:0;font-weight:650}
+.flower-progress-track{height:9px;border-radius:99px;background:#ffffff1c;overflow:hidden;margin:12px 0 8px}
+.flower-progress-track span{display:block;height:100%;width:0;background:linear-gradient(90deg,#65bd87,#b6e4c2);border-radius:99px}
+.flower-progress-foot{display:flex;justify-content:space-between;gap:10px;font-size:11px;color:#c6d5ca}
+.flower-wallet{padding:13px 15px;border:1px solid #35433d;border-radius:13px;background:#090e0d80;align-self:stretch}
+.flower-wallet label{display:block;color:#9fac9f;font-size:10px;letter-spacing:.1em;font-weight:800;text-transform:uppercase}
+.flower-wallet strong{display:block;font-size:25px;letter-spacing:-.04em;margin:5px 0 2px}
+.flower-wallet small{display:block;color:#aab7ae;font-size:10px;line-height:1.5}
+.flower-wallet .wallet-state{display:inline-flex;margin-top:8px;padding:4px 8px;border-radius:99px;border:1px solid #6a5731;background:#292216;color:#e8c77e;font-size:9px;font-weight:800;letter-spacing:.06em}
+.flower-source{grid-column:1/-1;color:#92a198;font-size:10px;margin-top:-7px}
+@media(max-width:620px){.flower-goal{grid-template-columns:1fr;padding:16px}.flower-wallet{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:12px}.flower-wallet strong{grid-column:1}.flower-wallet small{grid-column:1}.flower-wallet .wallet-state{grid-column:2;grid-row:1/4;align-self:center}}
 </style>
 </head>
 <body>
 <div class="shell">
 <header class="top"><div class="brand"><div class="logo">UGM</div><div><div class="eyebrow">UNIVERSAL GAME MANAGER · SFL</div><h1>Sunflower Land Market</h1><div class="muted">Pemantauan harga P2P · FLOWER</div></div></div><div id="feedStatus" class="status">MENGHUBUNGKAN FEED</div></header>
 <section class="hero"><div class="hero-copy"><div class="eyebrow">SFL.WORLD · PUBLIC P2P FEED</div><h2>Pergerakan harga market.</h2><p>Harga terbaru, perubahan antar-snapshot, dan riwayat harga. Tidak ada target wallet, farming, atau inventori.</p></div><div class="hero-number"><span>Item terpantau</span><strong id="itemCount">--</strong><span>harga P2P</span></div></section>
+
+<section class="flower-goal" aria-label="Target FLOWER dan saldo wallet">
+ <div>
+  <div class="eyebrow">TARGET FLOWER</div>
+  <h3>Target utama · 410 FLOWER</h3>
+  <div class="flower-progress-number"><strong id="flowerProgressValue">Memuat…</strong> <span>/ 410 FLOWER</span></div>
+  <div class="flower-progress-track"><span id="flowerProgressBar"></span></div>
+  <div class="flower-progress-foot"><strong id="flowerProgressPct">Progres dihitung dari data tersimpan</strong><span id="flowerRemaining">Sisa -- FLOWER</span></div>
+ </div>
+ <div class="flower-wallet">
+  <label>Saldo FLOWER in-game terakhir</label>
+  <strong id="flowerWalletValue">Memuat…</strong>
+  <small id="flowerWalletMeta">Mengambil konfirmasi saldo…</small>
+  <span class="wallet-state" id="flowerWalletState">MEMERIKSA</span>
+ </div>
+ <div class="flower-source" id="flowerDataSource">Saldo wallet dan transaksi akan ditampilkan terpisah dari harga market.</div>
+</section>
+
 <section class="stats"><div class="stat"><span>Snapshot tersimpan</span><strong id="snapshots">--</strong><small>Riwayat feed GitHub</small></div><div class="stat"><span>Waktu snapshot terbaru</span><strong id="snapshotTime">--</strong><small>Waktu lokal perangkat</small></div></section>
 <div class="grid"><section class="panel"><div class="panelhead"><h3>Pergerakan harga</h3><span class="pill">2 SNAPSHOT TERAKHIR</span></div><div class="movers"><div class="moverbox"><h4 class="up">TOP 5 NAIK</h4><div id="rising" class="empty">Menunggu feed…</div></div><div class="moverbox"><h4 class="down">TOP 5 TURUN</h4><div id="falling" class="empty">Menunggu feed…</div></div></div><p class="hint" style="margin:10px 0 0">Perbandingan dua snapshot terakhir, bukan sinyal jual otomatis. Validitas musim tetap perlu dikonfirmasi di game.</p></section>
 <section class="panel"><div class="panelhead"><h3>Harga item terpilih</h3><span class="pill" id="selectedName">STONE</span></div><strong id="selectedPrice">-- FLW</strong><div class="muted" id="selectedMeta" style="font-size:10px">Harga P2P terakhir</div><div class="chartbox"><svg class="chart" viewBox="0 0 320 110" preserveAspectRatio="none" role="img" aria-label="Grafik riwayat harga"><path id="chartPath" d="M0 90 L320 90"/></svg></div><div class="hint">Grafik memakai snapshot historis yang tersedia di feed.</div></section></div>
@@ -50,6 +84,78 @@ const $=id=>document.getElementById(id),fmt=(n,d=4)=>Number(n||0).toLocaleString
 const SEASON_ITEMS={Spring:["Sunflower","Rhubarb","Carrot","Cabbage","Soybean","Corn","Wheat","Kale","Barley","Tomato","Blueberry","Orange","Grape","Rice","Olive","Sunpetal","Bloom","Lily","Lavender"],Summer:["Sunflower","Potato","Zucchini","Pepper","Beetroot","Cauliflower","Eggplant","Radish","Wheat","Lemon","Orange","Banana","Grape","Rice","Olive","Sunpetal","Bloom","Lily","Gladiolus"],Autumn:["Potato","Pumpkin","Carrot","Yam","Broccoli","Soybean","Wheat","Barley","Artichoke","Tomato","Apple","Banana","Grape","Rice","Olive","Sunpetal","Bloom","Lily","Clover"],Winter:["Potato","Cabbage","Beetroot","Cauliflower","Parsnip","Onion","Turnip","Wheat","Kale","Lemon","Blueberry","Apple","Grape","Rice","Olive","Sunpetal","Bloom","Lily","Edelweiss"]};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function category(n){if(["Wood","Stone","Iron","Gold","Crimstone","Obsidian","Leather","Wool","Feather","Salt"].includes(n))return"resource";if(["Sunflower","Potato","Pumpkin","Carrot","Cabbage","Beetroot","Cauliflower","Parsnip","Radish","Wheat","Kale","Apple","Blueberry","Orange","Eggplant","Corn","Banana","Soybean","Grape","Rice","Olive","Tomato","Lemon","Barley","Rhubarb","Zucchini","Yam","Broccoli","Pepper","Onion","Turnip","Artichoke"].includes(n))return"crop";return"other"}
+
+const FLOWER_DB="ugm_pw_module",FLOWER_STORE="state",FLOWER_TARGET=410,FLOWER_BASELINE=4.632;
+const flowerFmt=(n)=>Number(n).toLocaleString("id-ID",{minimumFractionDigits:0,maximumFractionDigits:4});
+async function readLocalFlowerReports(){
+ if(!("indexedDB" in window))return [];
+ return new Promise(resolve=>{
+  let req;
+  try{req=indexedDB.open(FLOWER_DB,1)}catch(_){resolve([]);return}
+  req.onupgradeneeded=()=>{try{req.transaction.abort()}catch(_){}};
+  req.onerror=()=>resolve([]);
+  req.onsuccess=()=>{
+   const db=req.result;
+   if(!db.objectStoreNames.contains(FLOWER_STORE)){db.close();resolve([]);return}
+   try{
+    const tx=db.transaction(FLOWER_STORE,"readonly"),get=tx.objectStore(FLOWER_STORE).get("sunflower-land-data");
+    get.onsuccess=()=>{const data=get.result;resolve(Array.isArray(data?.marketReports)?data.marketReports:[])};
+    get.onerror=()=>resolve([]);
+    tx.oncomplete=()=>db.close();tx.onerror=()=>{db.close();resolve([])};
+   }catch(_){db.close();resolve([])}
+  };
+ });
+}
+async function renderFlowerGoal(){
+ const set=(id,value)=>{const el=$(id);if(el)el.textContent=value};
+ try{
+  const [localReports,remoteResponse]=await Promise.all([
+   readLocalFlowerReports(),
+   fetch("./transaction-feed.json?v="+Date.now(),{cache:"no-store"}).catch(()=>null)
+  ]);
+  let remote=null;
+  if(remoteResponse?.ok){
+   const candidate=await remoteResponse.json();
+   if(candidate?.type==="sfl-transaction-feed"&&candidate.schemaVersion===1&&candidate.currency==="FLOWER"&&Array.isArray(candidate.transactions))remote=candidate;
+  }
+  const reports=localReports.filter(r=>r&&r.type==="sfl-market-report");
+  const balances=reports.filter(r=>Number.isFinite(Number(r.walletBalance))&&r.walletBalance!==null).map(r=>({
+   value:Number(r.walletBalance),updatedAt:r.walletBalanceUpdatedAt||r.balanceUpdatedAt||r.observedAt,source:r.walletBalanceSource||"konfirmasi lokal"
+  }));
+  if(remote&&Number.isFinite(remote.walletBalance))balances.push({value:Number(remote.walletBalance),updatedAt:remote.balanceUpdatedAt||remote.updatedAt,source:remote.balanceSource||"feed transaksi"});
+  balances.sort((a,b)=>Date.parse(b.updatedAt||0)-Date.parse(a.updatedAt||0));
+  const wallet=balances[0]||null;
+  const txMap=new Map();
+  for(const report of reports)for(const tx of report.transactions||[])if(tx?.id&&!txMap.has(tx.id)&&Number.isFinite(Number(tx.amount))&&Number(tx.amount)>=0)txMap.set(tx.id,tx);
+  if(remote)for(const tx of remote.transactions)if(tx?.id&&!txMap.has(tx.id)&&Number.isFinite(Number(tx.amount))&&Number(tx.amount)>=0&&tx.currency==="FLOWER")txMap.set(tx.id,tx);
+  const transactions=[...txMap.values()];
+  const txDate=tx=>String(tx.claimedAt||tx.soldAt||tx.date||"").slice(0,10);
+  const balanceDate=wallet?.updatedAt?String(wallet.updatedAt).slice(0,10):"";
+  const afterWallet=wallet?transactions.filter(tx=>txDate(tx)&&balanceDate&&txDate(tx)>balanceDate):transactions;
+  const afterTotal=afterWallet.reduce((sum,tx)=>sum+Number(tx.amount||0),0);
+  const estimated=wallet?wallet.value+afterTotal:(transactions.length?FLOWER_BASELINE+transactions.reduce((sum,tx)=>sum+Number(tx.amount||0),0):null);
+  const target=FLOWER_TARGET,pct=estimated==null?null:Math.min(100,estimated/target*100),remaining=estimated==null?null:Math.max(0,target-estimated);
+  set("flowerProgressValue",estimated==null?"--":flowerFmt(estimated));
+  set("flowerProgressPct",pct==null?"Progres belum tersedia":pct.toFixed(2)+"% tercapai");
+  set("flowerRemaining",remaining==null?"Sisa belum diketahui":"Sisa "+flowerFmt(remaining)+" FLOWER");
+  const bar=$("flowerProgressBar");if(bar)bar.style.width=(pct==null?0:pct)+"%";
+  set("flowerWalletValue",wallet?flowerFmt(wallet.value)+" FLOWER":"Belum tercatat");
+  const updated=wallet?.updatedAt?new Date(wallet.updatedAt):null;
+  const age=updated&&!Number.isNaN(updated.getTime())?Date.now()-updated.getTime():null;
+  const stale=age!=null&&age>(String(wallet.updatedAt).includes("T")?24:36)*3600000;
+  set("flowerWalletMeta",wallet?"Konfirmasi terakhir: "+updated.toLocaleString("id-ID",{dateStyle:"medium",timeStyle:String(wallet.updatedAt).includes("T")?"short":undefined})+" · "+wallet.source:"Tidak ada saldo wallet terkonfirmasi pada sumber yang tersedia.");
+  set("flowerWalletState",!wallet?"BELUM TERVERIFIKASI":stale?"PERLU UPDATE":"TERKONFIRMASI");
+  const state=$("flowerWalletState");if(state){state.style.borderColor=stale||!wallet?"#6a5731":"#315c43";state.style.background=stale||!wallet?"#292216":"#14281d";state.style.color=stale||!wallet?"#e8c77e":"#a9dfbb"}
+  set("flowerDataSource",wallet
+   ?"Progres target = saldo wallet terakhir "+flowerFmt(wallet.value)+" + "+afterWallet.length+" transaksi setelah tanggal konfirmasi ("+flowerFmt(afterTotal)+" FLOWER). Saldo wallet tidak ditimpa oleh estimasi."
+   :(transactions.length?"Progres sementara memakai baseline historis 4.632 FLOWER + transaksi tercatat. Saldo wallet aktual belum tersedia.":"Belum ada saldo atau transaksi yang dapat dihitung. Data lokal tidak diubah."));
+ }catch(error){
+  set("flowerProgressValue","--");set("flowerProgressPct","Data belum dapat dimuat");set("flowerRemaining","Sisa -- FLOWER");
+  set("flowerWalletValue","Tidak tersedia");set("flowerWalletMeta","Gagal membaca sumber saldo/transaksi.");set("flowerWalletState","CEK DATA");
+  set("flowerDataSource","Market tetap berjalan. Komponen saldo gagal dimuat: "+(error.message||"kesalahan tidak diketahui"));
+ }
+}
+
 function renderMovers(){const a=latest?.prices||{},b=previous?.prices||{};const changes=Object.keys(a).filter(k=>Number.isFinite(Number(a[k]))&&Number.isFinite(Number(b[k]))&&Number(b[k])>0).map(k=>({name:k,change:(Number(a[k])/Number(b[k])-1)*100,price:Number(a[k])}));const draw=(arr,id,cls)=>$(id).innerHTML=arr.length?arr.slice(0,5).map(x=>'<div class="mover"><span>'+esc(x.name)+'</span><b class="'+cls+'">'+pct(x.change)+'</b></div>').join(""):'<div class="empty">Belum cukup data.</div>';draw(changes.filter(x=>x.change>0).sort((x,y)=>y.change-x.change),"rising","up");draw(changes.filter(x=>x.change<0).sort((x,y)=>x.change-y.change),"falling","down")}
 function drawChart(name){const points=(feed?.history||[]).filter(s=>Number.isFinite(Number(s.prices?.[name]))).slice(-30).map(s=>Number(s.prices[name]));if(!points.length){$("chartPath").setAttribute("d","M0 90 L320 90");return}const min=Math.min(...points),max=Math.max(...points),span=max-min||1;const d=points.map((v,i)=>(i*320/Math.max(1,points.length-1)).toFixed(1)+","+(98-(v-min)/span*82).toFixed(1)).join(" L");$("chartPath").setAttribute("d","M"+d)}
 function choose(name){selected=name;const price=Number(latest?.prices?.[name]||0);$("selectedName").textContent=name.toUpperCase();$("selectedPrice").textContent=fmt(price)+" FLOWER";$("selectedMeta").textContent="Harga P2P · "+(latest?.sourceUpdatedAt||latest?.observedAt||"timestamp tidak tersedia");drawChart(name)}
