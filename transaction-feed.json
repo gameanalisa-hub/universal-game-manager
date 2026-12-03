@@ -2,7 +2,7 @@
   "type": "sfl-transaction-feed",
   "schemaVersion": 1,
   "currency": "FLOWER",
-  "updatedAt": "2026-12-03T07:55:00+07:00",
+  "updatedAt": "2026-12-03T21:27:00+07:00",
   "transactions": [
     {
       "id": "sfl-claim-onion-146-2026-11-20",
@@ -132,6 +132,17 @@
       "claimedAt": "2026-12-03T07:55:00+07:00",
       "source": "user-provided-claim-screenshot",
       "note": "7 Duskberry berhasil di-claim; total hasil 4.11 FLOWER sesuai screenshot pengguna."
+    },
+    {
+      "id": "sfl-sale-egg-75-2026-12-03",
+      "item": "Egg",
+      "quantity": 75,
+      "amount": 1.7663,
+      "currency": "FLOWER",
+      "status": "sold",
+      "soldAt": "2026-12-03T21:27:00+07:00",
+      "source": "user-provided-text",
+      "note": "75 Egg terjual; hasil 1.7663 FLOWER sesuai angka persis dari pengguna. Tidak dibulatkan."
     }
   ],
   "walletBalance": 13.6794,
