@@ -2,7 +2,7 @@
   "type": "sfl-transaction-feed",
   "schemaVersion": 1,
   "currency": "FLOWER",
-  "updatedAt": "2026-12-01T21:50:00+07:00",
+  "updatedAt": "2026-12-03T07:55:00+07:00",
   "transactions": [
     {
       "id": "sfl-claim-onion-146-2026-11-20",
@@ -121,6 +121,17 @@
       "soldAt": "2026-12-01T21:50:00+07:00",
       "source": "user-provided-text",
       "note": "8 Lunara terjual; hasil 2.098 FLOWER. Dicatat setelah saldo dasar 13.6793 FLOWER."
+    },
+    {
+      "id": "sfl-claim-duskberry-7-2026-12-03",
+      "item": "Duskberry",
+      "quantity": 7,
+      "amount": 4.11,
+      "currency": "FLOWER",
+      "status": "claimed",
+      "claimedAt": "2026-12-03T07:55:00+07:00",
+      "source": "user-provided-claim-screenshot",
+      "note": "7 Duskberry berhasil di-claim; total hasil 4.11 FLOWER sesuai screenshot pengguna."
     }
   ],
   "walletBalance": 13.6793,
