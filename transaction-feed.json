@@ -2,7 +2,7 @@
   "type": "sfl-transaction-feed",
   "schemaVersion": 1,
   "currency": "FLOWER",
-  "updatedAt": "2026-12-05T11:53:00+07:00",
+  "updatedAt": "2026-12-07T18:05:00+07:00",
   "transactions": [
     {
       "id": "sfl-claim-onion-146-2026-11-20",
@@ -154,6 +154,17 @@
       "soldAt": "2026-12-05T11:53:00+07:00",
       "source": "user-provided-text",
       "note": "100 Apple terjual; hasil 1.92 FLOWER sesuai angka persis dari pengguna. Tidak dibulatkan."
+    },
+    {
+      "id": "sfl-sale-cauliflower-67-2026-12-07",
+      "item": "Cauliflower",
+      "quantity": 67,
+      "amount": 0.7192,
+      "currency": "FLOWER",
+      "status": "sold",
+      "soldAt": "2026-12-07T18:05:00+07:00",
+      "source": "user-provided-text",
+      "note": "67 Cauliflower terjual; hasil 0.7192 FLOWER sesuai angka persis dari pengguna. Tidak dibulatkan."
     }
   ],
   "walletBalance": 13.6794,
