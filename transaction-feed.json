@@ -2,7 +2,7 @@
   "type": "sfl-transaction-feed",
   "schemaVersion": 1,
   "currency": "FLOWER",
-  "updatedAt": "2026-12-08T07:28:00+07:00",
+  "updatedAt": "2026-12-08T09:05:00+07:00",
   "transactions": [
     {
       "id": "sfl-claim-onion-146-2026-11-20",
@@ -189,7 +189,7 @@
       "note": "150 Blueberry terjual; hasil 2.5215 FLOWER sesuai angka persis dari pengguna. Dicatat sebagai transaksi terpisah, tanpa mengakumulasi jumlah item atau mengubah saldo wallet."
     }
   ],
-  "walletBalance": 24.1131,
+  "walletBalance": 28.5464,
   "balanceSource": "user-confirmed-current-in-game-balance",
-  "balanceUpdatedAt": "2026-12-07T18:05:00+07:00"
+  "balanceUpdatedAt": "2026-12-08T09:05:00+07:00"
 }
