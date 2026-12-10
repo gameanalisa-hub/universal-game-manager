@@ -2,7 +2,7 @@
   "type": "sfl-transaction-feed",
   "schemaVersion": 1,
   "currency": "FLOWER",
-  "updatedAt": "2026-12-10T09:56:00+07:00",
+  "updatedAt": "2026-12-10T09:57:00+07:00",
   "transactions": [
     {
       "id": "sfl-claim-onion-146-2026-11-20",
@@ -197,10 +197,12 @@
       "status": "sold",
       "soldAt": "2026-12-10T09:56:00+07:00",
       "source": "user-provided-text",
-      "note": "200 Stone terjual; hasil 3.24 FLOWER sesuai angka persis dari pengguna. Dicatat sebagai transaksi terpisah. Tidak mengubah saldo wallet dan tidak mengakumulasi transaksi lain."
+      "note": "200 Stone terjual; hasil 3.24 FLOWER sesuai angka persis dari pengguna. Transaksi terpisah dan ditambahkan satu kali ke saldo wallet.",
+      "walletApplied": true,
+      "walletAppliedAt": "2026-12-10T09:57:00+07:00"
     }
   ],
-  "walletBalance": 28.5464,
-  "balanceSource": "user-confirmed-current-in-game-balance",
-  "balanceUpdatedAt": "2026-12-08T09:05:00+07:00"
+  "walletBalance": 31.7864,
+  "balanceSource": "user-confirmed-balance-plus-recorded-sale",
+  "balanceUpdatedAt": "2026-12-10T09:57:00+07:00"
 }
