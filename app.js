@@ -60,7 +60,7 @@ function buildSflGoalHtml(reports){
  const balanceDate=updatedAt?String(updatedAt).slice(0,10):"";
  const postBalanceTransactions=actual?transactions.filter(tx=>{
   const txDate=String(tx.claimedAt||tx.soldAt||tx.date||"").slice(0,10);
-  return txDate&&balanceDate&&txDate>balanceDate;
+  return tx.walletApplied!==true&&txDate&&balanceDate&&txDate>balanceDate;
  }):[];
  const postBalanceReceipts=postBalanceTransactions.reduce((sum,tx)=>sum+Number(tx.amount||0),0);
  const balance=actual?Number(balanceReport.walletBalance)+postBalanceReceipts:(transactions.length?estimated:(latest?.confirmedReceipts??null));
