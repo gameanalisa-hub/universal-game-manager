@@ -2,7 +2,7 @@
   "type": "sfl-transaction-feed",
   "schemaVersion": 1,
   "currency": "FLOWER",
-  "updatedAt": "2026-12-08T09:05:00+07:00",
+  "updatedAt": "2026-12-10T09:56:00+07:00",
   "transactions": [
     {
       "id": "sfl-claim-onion-146-2026-11-20",
@@ -187,6 +187,17 @@
       "soldAt": "2026-12-08T07:28:00+07:00",
       "source": "user-provided-text",
       "note": "150 Blueberry terjual; hasil 2.5215 FLOWER sesuai angka persis dari pengguna. Dicatat sebagai transaksi terpisah, tanpa mengakumulasi jumlah item atau mengubah saldo wallet."
+    },
+    {
+      "id": "sfl-sale-stone-200-2026-12-10",
+      "item": "Stone",
+      "quantity": 200,
+      "amount": 3.24,
+      "currency": "FLOWER",
+      "status": "sold",
+      "soldAt": "2026-12-10T09:56:00+07:00",
+      "source": "user-provided-text",
+      "note": "200 Stone terjual; hasil 3.24 FLOWER sesuai angka persis dari pengguna. Dicatat sebagai transaksi terpisah. Tidak mengubah saldo wallet dan tidak mengakumulasi transaksi lain."
     }
   ],
   "walletBalance": 28.5464,
