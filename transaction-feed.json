@@ -213,9 +213,35 @@
       "walletApplied": true,
       "walletAppliedAt": "2026-12-10",
       "note": "40 Blueberry terjual; hasil 0.7638 FLOWER sesuai angka persis dari pengguna. Dicatat sebagai transaksi terpisah dan ditambahkan satu kali ke saldo wallet."
+    },
+    {
+      "id": "sfl-sale-parsnip-100-2026-12-13",
+      "item": "Parsnip",
+      "quantity": 100,
+      "amount": 0.8321,
+      "currency": "FLOWER",
+      "status": "sold",
+      "soldAt": "2026-12-13T15:05:00+07:00",
+      "source": "user-provided-text",
+      "walletApplied": true,
+      "walletAppliedAt": "2026-12-13T15:05:00+07:00",
+      "note": "100 Parsnip terjual; hasil 0.8321 FLOWER. Ditambahkan satu kali ke saldo wallet."
+    },
+    {
+      "id": "sfl-sale-blueberry-50-2026-12-13",
+      "item": "Blueberry",
+      "quantity": 50,
+      "amount": 0.7887,
+      "currency": "FLOWER",
+      "status": "sold",
+      "soldAt": "2026-12-13T15:05:00+07:00",
+      "source": "user-provided-text",
+      "walletApplied": true,
+      "walletAppliedAt": "2026-12-13T15:05:00+07:00",
+      "note": "50 Blueberry terjual; hasil 0.7887 FLOWER. Ditambahkan satu kali ke saldo wallet."
     }
   ],
-  "walletBalance": 32.5502,
+  "walletBalance": 34.171,
   "balanceSource": "user-confirmed-balance-plus-recorded-sale",
-  "balanceUpdatedAt": "2026-12-10"
+  "balanceUpdatedAt": "2026-12-13T15:05:00+07:00"
 }
