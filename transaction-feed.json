@@ -241,7 +241,8 @@
       "note": "50 Blueberry terjual; hasil 0.7887 FLOWER. Ditambahkan satu kali ke saldo wallet."
     }
   ],
-  "walletBalance": 34.171,
+  "walletBalance": 34.1711,
   "balanceSource": "user-confirmed-balance-plus-recorded-sale",
-  "balanceUpdatedAt": "2026-12-13T15:05:00+07:00"
+  "balanceUpdatedAt": "2026-12-13T15:05:00+07:00",
+  "balanceCorrectionNote": "Saldo wallet dikoreksi menjadi 34.1711 FLOWER sesuai konfirmasi pengguna; selisih koreksi +0.0001 FLOWER. Dua transaksi Parsnip dan Blueberry tetap tercatat dan tidak ditambahkan ulang."
 }
