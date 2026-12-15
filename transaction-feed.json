@@ -2,7 +2,7 @@
   "type": "sfl-transaction-feed",
   "schemaVersion": 1,
   "currency": "FLOWER",
-  "updatedAt": "2026-12-10",
+  "updatedAt": "2026-12-15T16:33:00+07:00",
   "transactions": [
     {
       "id": "sfl-claim-onion-146-2026-11-20",
@@ -239,10 +239,36 @@
       "walletApplied": true,
       "walletAppliedAt": "2026-12-13T15:05:00+07:00",
       "note": "50 Blueberry terjual; hasil 0.7887 FLOWER. Ditambahkan satu kali ke saldo wallet."
+    },
+    {
+      "id": "sfl-sale-soybean-100-2026-12-15-a",
+      "item": "Soybean",
+      "quantity": 100,
+      "amount": 0.1944,
+      "currency": "FLOWER",
+      "status": "sold",
+      "soldAt": "2026-12-15T16:33:00+07:00",
+      "source": "user-provided-screenshot",
+      "walletApplied": true,
+      "walletAppliedAt": "2026-12-15T16:33:00+07:00",
+      "note": "100 Soybean terjual dan hasil 0.1944 FLOWER sudah di-claim sesuai konfirmasi pengguna."
+    },
+    {
+      "id": "sfl-sale-soybean-100-2026-12-15-b",
+      "item": "Soybean",
+      "quantity": 100,
+      "amount": 0.1944,
+      "currency": "FLOWER",
+      "status": "sold",
+      "soldAt": "2026-12-15T16:33:00+07:00",
+      "source": "user-provided-screenshot",
+      "walletApplied": true,
+      "walletAppliedAt": "2026-12-15T16:33:00+07:00",
+      "note": "100 Soybean terjual dan hasil 0.1944 FLOWER sudah di-claim sesuai konfirmasi pengguna. Transaksi kedua, terpisah dari penjualan pertama."
     }
   ],
-  "walletBalance": 34.1711,
-  "balanceSource": "user-confirmed-balance-plus-recorded-sale",
-  "balanceUpdatedAt": "2026-12-13T15:05:00+07:00",
-  "balanceCorrectionNote": "Saldo wallet dikoreksi menjadi 34.1711 FLOWER sesuai konfirmasi pengguna; selisih koreksi +0.0001 FLOWER. Dua transaksi Parsnip dan Blueberry tetap tercatat dan tidak ditambahkan ulang."
+  "walletBalance": 34.5599,
+  "balanceSource": "user-confirmed-claimed-transactions",
+  "balanceUpdatedAt": "2026-12-15T16:33:00+07:00",
+  "balanceCorrectionNote": "Dua transaksi Soybean masing-masing 0.1944 FLOWER sudah di-claim pada 2026-12-15; total 0.3888 FLOWER ditambahkan satu kali ke saldo wallet."
 }
