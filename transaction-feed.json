@@ -280,8 +280,8 @@
       "note": "200 Cabbage terjual; hasil 0.2491 FLOWER terlihat pada screenshot dan pengguna mengonfirmasi sudah di-claim. Ditambahkan satu kali ke saldo wallet."
     }
   ],
-  "walletBalance": 34.809,
-  "balanceSource": "user-confirmed-wallet-plus-claimed-transactions",
+  "walletBalance": 34.8092,
+  "balanceSource": "user-confirmed-wallet-correction",
   "balanceUpdatedAt": "2026-12-15T17:16:00+07:00",
-  "balanceCorrectionNote": "Saldo wallet diperbarui dari 34.5599 menjadi 34.8090 FLOWER setelah claim 200 Cabbage senilai 0.2491 FLOWER; transaksi ditandai walletApplied agar tidak dihitung ulang."
+  "balanceCorrectionNote": "Saldo wallet dikoreksi dari 34.8090 menjadi 34.8092 FLOWER sesuai konfirmasi pengguna (koreksi +0.0002 FLOWER). Transaksi 200 Cabbage senilai 0.2491 FLOWER tetap tercatat dan tidak ditambahkan ulang."
 }
