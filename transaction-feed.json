@@ -2,7 +2,7 @@
   "type": "sfl-transaction-feed",
   "schemaVersion": 1,
   "currency": "FLOWER",
-  "updatedAt": "2026-12-15T16:33:00+07:00",
+  "updatedAt": "2026-12-15T17:16:00+07:00",
   "transactions": [
     {
       "id": "sfl-claim-onion-146-2026-11-20",
@@ -265,10 +265,23 @@
       "walletApplied": true,
       "walletAppliedAt": "2026-12-15T16:33:00+07:00",
       "note": "100 Soybean terjual dan hasil 0.1944 FLOWER sudah di-claim sesuai konfirmasi pengguna. Transaksi kedua, terpisah dari penjualan pertama."
+    },
+    {
+      "id": "sfl-sale-cabbage-200-2026-12-15",
+      "item": "Cabbage",
+      "quantity": 200,
+      "amount": 0.2491,
+      "currency": "FLOWER",
+      "status": "sold",
+      "soldAt": "2026-12-15T17:16:00+07:00",
+      "source": "user-provided-screenshot",
+      "walletApplied": true,
+      "walletAppliedAt": "2026-12-15T17:16:00+07:00",
+      "note": "200 Cabbage terjual; hasil 0.2491 FLOWER terlihat pada screenshot dan pengguna mengonfirmasi sudah di-claim. Ditambahkan satu kali ke saldo wallet."
     }
   ],
-  "walletBalance": 34.5599,
-  "balanceSource": "user-confirmed-claimed-transactions",
-  "balanceUpdatedAt": "2026-12-15T16:33:00+07:00",
-  "balanceCorrectionNote": "Dua transaksi Soybean masing-masing 0.1944 FLOWER sudah di-claim pada 2026-12-15; total 0.3888 FLOWER ditambahkan satu kali ke saldo wallet."
+  "walletBalance": 34.809,
+  "balanceSource": "user-confirmed-wallet-plus-claimed-transactions",
+  "balanceUpdatedAt": "2026-12-15T17:16:00+07:00",
+  "balanceCorrectionNote": "Saldo wallet diperbarui dari 34.5599 menjadi 34.8090 FLOWER setelah claim 200 Cabbage senilai 0.2491 FLOWER; transaksi ditandai walletApplied agar tidak dihitung ulang."
 }
