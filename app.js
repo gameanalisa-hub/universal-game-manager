@@ -82,6 +82,7 @@ function buildSflDashboardMarketHtml(){
  const seasonData=activeSeason?SFL_SEASON_DATA[activeSeason]:null;
  const seasonItems=seasonData?[...seasonData.crops,...seasonData.fruits,...seasonData.greenhouse,...seasonData.flowers]:[];
  const allowed=new Set(seasonItems.map(x=>String(x).trim().toLowerCase()));
+ const cropFruitOnly=new Set(seasonData?[...seasonData.crops,...seasonData.fruits].map(x=>String(x).trim().toLowerCase()):[]);
  const fmt=v=>Number(v).toLocaleString("id-ID",{maximumFractionDigits:8});
  const cardStart='<section class="card sfl-dashboard-market"><div class="recurring-heading"><h3>Harga tanaman hari ini</h3>';
  const cardEnd='</section>';
@@ -95,13 +96,13 @@ function buildSflDashboardMarketHtml(){
  const rows=latest.marketPrices.map(p=>{
   const key=String(p.item||"").trim().toLowerCase(),before=oldPrices.get(key),now=Number(p.p2pPrice);
   if(!p.item||!allowed.has(key)||!Number.isFinite(before)||before<=0||!Number.isFinite(now)||now<=0)return null;
-  return {item:p.item,price:now,change:(now-before)/before*100};
+  if(!cropFruitOnly.has(key))return null;
+  return {item:p.item,price:now,previousPrice:before,change:(now-before)/before*100};
  }).filter(Boolean);
  const observed=new Date(latest.observedAt).toLocaleString("id-ID",{dateStyle:"medium",timeStyle:"short"});
- const renderTable=(items,type)=>items.length?'<div class="table-wrap"><table class="data-table"><thead><tr><th>Nama tanaman</th><th>Harga market</th><th>Harga naik %</th><th>Harga turun %</th></tr></thead><tbody>'+items.map(p=>'<tr><td><b>'+esc(p.item)+'</b></td><td>'+fmt(p.price)+' FLOWER</td><td class="'+(type==="up"?'up':'')+'">'+(type==="up"?'+'+p.change.toFixed(2)+'%':'—')+'</td><td class="'+(type==="down"?'down':'')+'">'+(type==="down"?p.change.toFixed(2)+'%':'—')+'</td></tr>').join("")+'</tbody></table></div>':'<p class="data-note">Belum ada tanaman dengan perubahan harga '+(type==="up"?'naik':'turun')+' pada dua snapshot terverifikasi terakhir.</p>';
+ const renderTable=items=>items.length?'<div class="table-wrap"><table class="data-table"><thead><tr><th>Tanaman / buah</th><th>Harga sebelumnya</th><th>Harga sekarang</th><th>Kenaikan</th></tr></thead><tbody>'+items.map(p=>'<tr><td><b>'+esc(p.item)+'</b></td><td>'+fmt(p.previousPrice)+' FLOWER</td><td>'+fmt(p.price)+' FLOWER</td><td class="up">+'+p.change.toFixed(2)+'%</td></tr>').join("")+'</tbody></table></div>':'<p class="data-note">Belum ada tanaman atau buah yang naik pada dua snapshot terverifikasi terakhir.</p>';
  const rising=rows.filter(p=>p.change>0).sort((a,b)=>b.change-a.change).slice(0,5);
- const falling=rows.filter(p=>p.change<0).sort((a,b)=>a.change-b.change).slice(0,5);
- return cardStart+'<span class="recurring-badge">'+activeSeason+' · '+snapshots.length+' snapshot valid</span></div><p class="data-note">Perbandingan dua snapshot terverifikasi terakhir · '+esc(observed)+'</p><h4>Top 5 harga naik</h4>'+renderTable(rising,"up")+'<h4>Top 5 harga turun</h4>'+renderTable(falling,"down")+'<p class="data-note">Harga market P2P dalam FLOWER, bukan harga pembelian seed dan bukan jaminan profit farming.</p><button class="btn" type="button" data-sfl-tab="sflMarket">Buka analisis market</button>'+cardEnd;
+ return cardStart+'<span class="recurring-badge">'+activeSeason+' · '+snapshots.length+' snapshot valid</span></div><p class="data-note">Perbandingan dua snapshot terverifikasi terakhir · '+esc(observed)+'</p><h4>Tanaman & buah yang sedang naik · Top 5</h4>'+renderTable(rising)+'<p class="data-note">Sumber: harga P2P SFL.world dalam FLOWER. Ini bukan harga transaksi langsung atau jaminan profit farming.</p><button class="btn" type="button" data-sfl-tab="sflMarket">Buka analisis market</button>'+cardEnd;
 }
 function renderMarketReports(){
  const root=$("sflMarketList");if(!root)return;
