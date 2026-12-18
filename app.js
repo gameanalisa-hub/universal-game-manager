@@ -100,9 +100,9 @@ function buildSflDashboardMarketHtml(){
   return {item:p.item,price:now,previousPrice:before,change:(now-before)/before*100};
  }).filter(Boolean);
  const observed=new Date(latest.observedAt).toLocaleString("id-ID",{dateStyle:"medium",timeStyle:"short"});
- const renderTable=items=>items.length?'<div class="table-wrap"><table class="data-table"><thead><tr><th>Tanaman / buah</th><th>Harga sebelumnya</th><th>Harga sekarang</th><th>Kenaikan</th></tr></thead><tbody>'+items.map(p=>'<tr><td><b>'+esc(p.item)+'</b></td><td>'+fmt(p.previousPrice)+' FLOWER</td><td>'+fmt(p.price)+' FLOWER</td><td class="up">+'+p.change.toFixed(2)+'%</td></tr>').join("")+'</tbody></table></div>':'<p class="data-note">Belum ada tanaman atau buah yang naik pada dua snapshot terverifikasi terakhir.</p>';
- const rising=rows.filter(p=>p.change>0).sort((a,b)=>b.change-a.change).slice(0,5);
- return cardStart+'<span class="recurring-badge">'+activeSeason+' · '+snapshots.length+' snapshot valid</span></div><p class="data-note">Perbandingan dua snapshot terverifikasi terakhir · '+esc(observed)+'</p><h4>Tanaman & buah yang sedang naik · Top 5</h4>'+renderTable(rising)+'<p class="data-note">Sumber: harga P2P SFL.world dalam FLOWER. Ini bukan harga transaksi langsung atau jaminan profit farming.</p><button class="btn" type="button" data-sfl-tab="sflMarket">Buka analisis market</button>'+cardEnd;
+ const renderTable=items=>items.length?'<div class="table-wrap"><table class="data-table"><thead><tr><th>Tanaman / buah</th><th>Harga market saat ini</th></tr></thead><tbody>'+items.map(p=>'<tr><td><b>'+esc(p.item)+'</b></td><td>'+fmt(p.price)+' FLOWER</td></tr>').join("")+'</tbody></table></div>':'<p class="data-note">Belum ada data harga tanaman atau buah untuk musim ini.</p>';
+ const rising=rows.slice().sort((a,b)=>b.price-a.price).slice(0,5);
+ return cardStart+'<span class="recurring-badge">'+activeSeason+' · '+snapshots.length+' snapshot valid</span></div><p class="data-note">Perbandingan dua snapshot terverifikasi terakhir · '+esc(observed)+'</p><h4>Tanaman & buah dengan harga tertinggi · Top 5</h4>'+renderTable(rising)+'<p class="data-note">Sumber: harga P2P SFL.world dalam FLOWER. Ini bukan harga transaksi langsung atau jaminan profit farming.</p><button class="btn" type="button" data-sfl-tab="sflMarket">Buka analisis market</button>'+cardEnd;
 }
 function renderMarketReports(){
  const root=$("sflMarketList");if(!root)return;
