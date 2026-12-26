@@ -29,6 +29,13 @@ button,input,select{font:inherit}button{cursor:pointer}.shell{max-width:1160px;m
 @media(max-width:760px){.shell{padding:16px 13px 28px}.hero{grid-template-columns:1fr;gap:14px;padding:21px}.hero-number{text-align:left}.hero-number strong{font-size:36px}.hero .progress{margin-top:15px}.grid{grid-template-columns:1fr}.controls{grid-template-columns:1fr 1fr}.controls input{grid-column:1/-1}.stats{gap:7px}.stat{padding:12px}.panel{padding:15px}.top{align-items:flex-start}.status{font-size:9px;padding:7px 9px}}
 @media(max-width:420px){.brand h1{font-size:14px}.logo{width:38px;height:38px}.stats{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:1/-1}.movers{gap:7px}.moverbox{padding:9px}.mover{font-size:10px}.controls{grid-template-columns:1fr}.controls input{grid-column:auto}.sim{grid-template-columns:1fr}.result{grid-column:auto}.hero{padding:18px}.hero-number strong{font-size:32px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+.game-nav{display:flex;gap:8px;flex-wrap:wrap;margin:-8px 0 18px;padding:7px;border:1px solid var(--line);border-radius:12px;background:#0d1218}
+.game-tab{flex:1;min-width:130px;border:1px solid transparent;border-radius:8px;padding:10px 13px;background:transparent;color:var(--muted);font-size:12px;font-weight:800}
+.game-tab.active{background:linear-gradient(145deg,#1d3428,#111b16);border-color:#3d5949;color:var(--green)}
+.yak-module{width:100%;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#090d12}
+.yak-module iframe{display:block;width:100%;height:1450px;border:0;background:#090d12}
+@media(max-width:760px){.game-tab{font-size:11px;padding:10px 8px}.yak-module iframe{height:1700px}}
+
 
 /* Compact FLOWER target + last confirmed in-game wallet */
 .flower-goal{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(210px,.75fr);gap:18px;padding:18px 20px;margin:0 0 14px;border:1px solid #315443;border-radius:17px;background:linear-gradient(125deg,#14251d 0%,#10171a 58%,#171d24 100%);box-shadow:var(--shadow)}
@@ -50,6 +57,11 @@ button,input,select{font:inherit}button{cursor:pointer}.shell{max-width:1160px;m
 <body>
 <div class="shell">
 <header class="top"><div class="brand"><div class="logo">UGM</div><div><div class="eyebrow">UNIVERSAL GAME MANAGER · SFL</div><h1>Sunflower Land Market</h1><div class="muted">Pemantauan harga P2P · FLOWER</div></div></div><div id="feedStatus" class="status">MENGHUBUNGKAN FEED</div></header>
+<nav class="game-nav" aria-label="Pilih modul game">
+ <button type="button" class="game-tab active" id="tabSfl">🌻 Sunflower Land</button>
+ <button type="button" class="game-tab" id="tabYak">⚒️ Yakkamon</button>
+</nav>
+<main id="sflModule">
 <section class="hero"><div class="hero-copy"><div class="eyebrow">SFL.WORLD · PUBLIC P2P FEED</div><h2>Pergerakan harga market.</h2><p>Harga terbaru, perubahan antar-snapshot, dan riwayat harga. Tidak ada target wallet, farming, atau inventori.</p></div><div class="hero-number"><span>Item terpantau</span><strong id="itemCount">--</strong><span>harga P2P</span></div></section>
 
 <section class="flower-goal" aria-label="Target FLOWER dan saldo wallet">
@@ -75,6 +87,10 @@ button,input,select{font:inherit}button{cursor:pointer}.shell{max-width:1160px;m
 <section class="panel"><div class="panelhead"><h3>Jelajahi market</h3><span class="pill">P2P · FLOWER / UNIT</span></div><div class="controls"><input id="search" placeholder="Cari tanaman, buah, atau resource…" aria-label="Cari item"><select id="category" aria-label="Kategori item"><option value="all">Semua kategori</option><option value="crop">Tanaman & buah</option><option value="resource">Resource</option><option value="other">Lainnya</option></select><select id="season" aria-label="Musim acuan manual"><option value="">Musim belum dipastikan</option><option>Spring</option><option>Summer</option><option>Autumn</option><option>Winter</option></select></div><div id="seasonNotice" class="hint" style="margin:0 0 10px">Musim belum dipastikan. Feed harga tidak membawa label musim terverifikasi.</div><div class="tablewrap"><table><thead><tr><th>Item</th><th>Harga P2P</th><th>Perubahan</th><th>Snapshot</th></tr></thead><tbody id="marketRows"><tr><td colspan="4" class="empty">Memuat data…</td></tr></tbody></table></div></section>
 <section class="panel"><div class="panelhead"><h3>Status data & sinkronisasi</h3><button id="refresh" type="button">Refresh data</button></div><div id="dataMeta" class="hint">Mengambil data GitHub…</div></section>
 <footer class="foot">ABUY · UGM / SFL Market · Sumber harga: SFL.world P2P.</footer>
+</main>
+<section id="yakModule" class="yak-module" hidden>
+ <iframe id="yakFrame" title="Yakkamon Crafting Calculator" src="./yakkamon.html" loading="lazy"></iframe>
+</section>
 </div>
 <script>
 (()=>{"use strict";
@@ -178,6 +194,18 @@ function drawChart(name){const points=(feed?.history||[]).filter(s=>Number.isFin
 function choose(name){selected=name;const price=Number(latest?.prices?.[name]||0);$("selectedName").textContent=name.toUpperCase();$("selectedPrice").textContent=fmt(price)+" FLOWER";$("selectedMeta").textContent="Harga P2P · "+(latest?.sourceUpdatedAt||latest?.observedAt||"timestamp tidak tersedia");drawChart(name)}
 function renderTable(){const q=$("search").value.toLowerCase(),cat=$("category").value;items=Object.entries(latest?.prices||{}).map(([name,price])=>({name,price:Number(price),cat:category(name)})).filter(x=>x.name.toLowerCase().includes(q)&&(cat==="all"||x.cat===cat)&&(!$("season").value||SEASON_ITEMS[$("season").value]?.includes(x.name))).sort((a,b)=>a.name.localeCompare(b.name));const prev=previous?.prices||{};$("marketRows").innerHTML=items.map(x=>{const old=Number(prev[x.name]),change=old>0?(x.price/old-1)*100:null;return '<tr data-item="'+esc(x.name)+'"><td>'+esc(x.name)+'</td><td>'+fmt(x.price)+'</td><td class="'+(change>0?"up":change<0?"down":"neutral")+'">'+(change==null?"N/A":pct(change))+'</td><td>'+(latest?.date||"")+'</td></tr>'}).join("")||'<tr><td colspan="4" class="empty">Item tidak ditemukan.</td></tr>';document.querySelectorAll("#marketRows tr[data-item]").forEach(row=>row.onclick=()=>choose(row.dataset.item))}
 async function refresh(){try{$("feedStatus").textContent="SYNCING…";$("feedStatus").className="status";const f=await fetch(FEED+"?v="+Date.now(),{cache:"no-store"});if(!f.ok)throw Error("Feed market GitHub tidak dapat dimuat");feed=await f.json();if(feed.type!=="sfl-market-feed"||!Array.isArray(feed.history))throw Error("Struktur feed market tidak sesuai");const valid=feed.history.filter(s=>s?.prices&&Object.values(s.prices).some(v=>Number.isFinite(Number(v))&&Number(v)>0)).sort((a,b)=>Date.parse(a.observedAt||a.date)-Date.parse(b.observedAt||b.date));latest=valid.at(-1);previous=valid.length>1?valid.at(-2):null;if(!latest)throw Error("Belum ada snapshot harga valid");const feedAge=Date.now()-Date.parse(latest.sourceUpdatedAt||latest.observedAt||latest.date);const feedFresh=Number.isFinite(feedAge)&&feedAge>=0&&feedAge<=3*60*60*1000;$("feedStatus").textContent=feedFresh?"FEED FRESH":"FEED STALE";$("feedStatus").className=feedFresh?"status ok":"status";$("snapshots").textContent=valid.length;$("itemCount").textContent=Object.keys(latest.prices).filter(k=>Number.isFinite(Number(latest.prices[k]))&&Number(latest.prices[k])>0).length;$("snapshotTime").textContent=new Date(latest.observedAt||latest.date).toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"});$("dataMeta").textContent="Snapshot terbaru: "+(latest.sourceUpdatedAt||latest.observedAt||latest.date)+" · "+Object.keys(latest.prices).length+" harga · Sumber: SFL.world public P2P. Feed dianggap segar jika usia data maksimal 3 jam.";renderMovers();renderTable();choose(selected in latest.prices?selected:Object.keys(latest.prices)[0]);}catch(e){$("feedStatus").textContent="FEED ERROR";$("dataMeta").textContent=e.message+" · Coba refresh kembali."}}
+const showModule=which=>{
+ const isYak=which==="yak";
+ $("sflModule").hidden=isYak;
+ $("yakModule").hidden=!isYak;
+ $("tabSfl").classList.toggle("active",!isYak);
+ $("tabYak").classList.toggle("active",isYak);
+ $("feedStatus").style.display=isYak?"none":"inline-flex";
+ if(isYak && $("yakFrame").contentWindow) $("yakFrame").contentWindow.postMessage({type:"ugm-yak-visible"},"*");
+ window.scrollTo({top:0,behavior:"smooth"});
+};
+$("tabSfl").onclick=()=>showModule("sfl");
+$("tabYak").onclick=()=>showModule("yak");
 $("refresh").onclick=refresh;$("search").oninput=renderTable;$("category").onchange=renderTable;$("season").onchange=()=>{$("seasonNotice").textContent=$("season").value?"Filter musim "+$("season").value+" dipilih manual. Feed tidak menyediakan label musim resmi, jadi cocokkan dengan kalender game.":"Tidak ada filter musim. Harga ditampilkan sebagai market umum."};renderFlowerGoal();refresh();
 })();
 </script>
