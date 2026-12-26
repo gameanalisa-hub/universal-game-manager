@@ -16,7 +16,8 @@
 <header class="top"><div class="brand"><div class="logo">UGM</div><div><div class="eyebrow">UNIVERSAL GAME MANAGER · YAKKAMON</div><h1>Crafting Calculator</h1><div class="sub">Kalkulator marketplace dan kebutuhan crafting</div></div></div></header>
 <section class="hero"><div class="eyebrow">YAKKAMON · IN-GAME MARKET</div><h2>Hitung hasil crafting sebelum produksi.</h2><p>Masukkan jumlah crafting dan harga marketplace. Kalkulator menghitung potongan penjualan, FLOWER bersih, biaya koin, serta kebutuhan bahan yang diperoleh dari farming.</p></section>
 <section class="settings">
- <div class="panel"><h3>Pengaturan umum</h3><div class="field"><label for="coins">Koin tersedia dari quest harian</label><input id="coins" type="number" min="0" step="1" value="100"><span class="unit">Koin bisa berubah setiap hari.</span></div></div>
+ <div class="panel"><h3>Saldo Koin In-Game</h3><div class="field"><label for="coins">Saldo koin in-game</label><input id="coins" type="number" min="0" step="1" value="100"><span class="unit">Masukkan jumlah koin yang tersedia di akun Yakkamon saat ini.</span></div></div>
+ <div class="panel"><h3>Saldo FLOWER In-Game</h3><div class="field"><label for="flowerBalance">Saldo FLOWER in-game</label><input id="flowerBalance" type="number" min="0" step="0.0001" value="0"><span class="unit">Masukkan saldo FLOWER aktual di akunmu. Nilai ini dicatat terpisah dari hasil estimasi crafting.</span></div></div>
  <div class="panel"><h3>Biaya marketplace</h3><div class="field"><label for="fee">Potongan penjualan (%)</label><input id="fee" type="number" min="0" max="100" step="0.1" value="10"><span class="unit">Default 10%, dapat diubah jika aturan berubah.</span></div></div>
  <div class="panel"><h3>Cara membaca hasil</h3><div class="note">Setiap crafting menghasilkan 1 item. Kayu, batu, tanah liat, dan air dianggap bahan farming, bukan biaya pembelian. Hasil bersih bukan laba bersih karena nilai waktu farming belum dihitung.</div></div>
 </section>
@@ -32,7 +33,7 @@
 (()=>{"use strict";
 const $=id=>document.getElementById(id);
 const defs={plank:{name:"Papan",coins:10,inputs:{wood:3}},iron:{name:"Bijih Besi",coins:30,inputs:{stone:2}},brick:{name:"Bata Tanah Liat",coins:50,inputs:{clay:2,water:2}}};
-const ids=["coins","fee","plankPrice","plankQty","ironPrice","ironQty","brickPrice","brickQty"];
+const ids=["coins","flowerBalance","fee","plankPrice","plankQty","ironPrice","ironQty","brickPrice","brickQty"];
 const fmt=(n,d=4)=>Number(n||0).toLocaleString("id-ID",{minimumFractionDigits:d,maximumFractionDigits:d});
 const intfmt=n=>Math.round(n).toLocaleString("id-ID");
 function num(id){const v=Number($(id).value);return Number.isFinite(v)?v:0}
@@ -60,7 +61,7 @@ function calc(){
  $("coinNote").textContent=shortage>0?"Koin belum mencukupi seluruh rencana: kurang "+intfmt(shortage)+" koin. Jumlah crafting maksimum berdasarkan saldo koin: "+intfmt(Math.floor(available/10))+" Papan, "+intfmt(Math.floor(available/30))+" Bijih Besi, atau "+intfmt(Math.floor(available/50))+" Bata Tanah Liat (jika seluruh koin dialokasikan ke satu produk).": "Koin mencukupi rencana crafting ini. Sisa koin setelah semua crafting: "+intfmt(available-totalCoins)+".";
 }
 ids.forEach(id=>$(id).addEventListener("input",calc));
-$("reset").onclick=()=>{const defaults={coins:100,fee:10,plankPrice:.0194,plankQty:10,ironPrice:.067,ironQty:10,brickPrice:.173,brickQty:10};for(const [id,v] of Object.entries(defaults))$(id).value=v;calc();$("saveStatus").textContent="Angka awal dipulihkan."};
+$("reset").onclick=()=>{const defaults={coins:100,flowerBalance:0,fee:10,plankPrice:.0194,plankQty:10,ironPrice:.067,ironQty:10,brickPrice:.173,brickQty:10};for(const [id,v] of Object.entries(defaults))$(id).value=v;calc();$("saveStatus").textContent="Angka awal dipulihkan."};
 $("save").onclick=()=>{try{const data={};ids.forEach(id=>data[id]=$(id).value);localStorage.setItem("ugm-yakkamon-calculator-v1",JSON.stringify(data));$("saveStatus").textContent="Pengaturan tersimpan di browser perangkat ini."}catch(e){$("saveStatus").textContent="Penyimpanan browser tidak tersedia."}};
 try{const saved=JSON.parse(localStorage.getItem("ugm-yakkamon-calculator-v1")||"null");if(saved)ids.forEach(id=>{if(saved[id]!==undefined)$(id).value=saved[id]})}catch(e){}
 calc();
