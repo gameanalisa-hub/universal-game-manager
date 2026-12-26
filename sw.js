@@ -1,4 +1,4 @@
-const CACHE="ugm-pw-v74";
+const CACHE="ugm-pw-v75";
 const FILES=["./","./index.html","./app.js?v=68","./pw-market.js?v=3","./terminal-preview.html","./yakkamon.html","./manifest.webmanifest"];
 
 self.addEventListener("install",event=>{
